@@ -39,7 +39,7 @@ El objetivo es formar la cadena más larga posible de palabras válidas en espa�
 1. Cloná el repositorio en tu computadora:
 
    ```bash
-   git clone git clone https://github.com/chemebulo/unq-ui-benjamin-maldonado-trabajo-final.git
+   git clone https://github.com/chemebulo/unq-ui-benjamin-maldonado-trabajo-final.git
    ```
 
 2. Ingresá a la carpeta del proyecto:
