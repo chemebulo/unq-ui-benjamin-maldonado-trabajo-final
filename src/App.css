@@ -262,6 +262,13 @@
 	margin-bottom: 1.25rem;
 }
 
+.ranking-header {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	gap: 1rem;
+}
+
 .ranking-table {
 	width: 100%;
 	border-collapse: collapse;

@@ -1,11 +1,28 @@
-import { getTopScores } from '../utils/leaderboardStorage';
+import { useState } from 'react';
+import { getTopScores, clearTopScores } from '../utils/leaderboardStorage';
 
 export function RankingPage() {
-	const scores = getTopScores();
+	const [scores, setScores] = useState(() => getTopScores());
+
+	const handleClear = () => {
+		clearTopScores();
+		setScores([]);
+	};
 
 	return (
 		<main className="page-container">
-			<h2>Top 10 Mejores Puntajes</h2>
+			<div className="ranking-header">
+				<h2>Top 10 Mejores Puntajes</h2>
+				{scores.length > 0 && (
+					<button
+						type="button"
+						className="btn-secondary"
+						onClick={handleClear}
+					>
+						Limpiar ranking
+					</button>
+				)}
+			</div>
 
 			{scores.length === 0 ? (
 				<p className="empty-chain">Aún no hay partidas registradas.</p>
