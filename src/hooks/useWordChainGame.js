@@ -24,7 +24,7 @@ export function useWordChainGame() {
 		: null;
 
 	useEffect(() => {
-		if (status !== 'playing') return;
+		if (status !== 'playing' || isValidating) return;
 
 		const intervalId = setInterval(() => {
 			setTimeLeft((prev) => {
@@ -38,7 +38,7 @@ export function useWordChainGame() {
 		}, 1000);
 
 		return () => clearInterval(intervalId);
-	}, [status]);
+	}, [status, isValidating]);
 
 	const submitWord = async (rawWord) => {
 		if (status === 'finished' || isValidating) return false;
