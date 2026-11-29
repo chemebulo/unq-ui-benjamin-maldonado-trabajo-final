@@ -15,7 +15,7 @@ export function RankingPage() {
 			<section className="arena-card">
 				<div className="ranking-header">
 					<div>
-						<h2>Top 10 Mejores Puntajes</h2>
+						<h2>Top 10 mejores puntajes</h2>
 						<p className="ranking-subtitle">
 							Mejores marcas guardadas en este navegador
 						</p>
