@@ -70,7 +70,7 @@ El objetivo es formar la cadena más larga posible de palabras válidas en espa�
 src/
 ├── components/   # Componentes reutilizables de interfaz y tablero.
 ├── hooks/        # Custom hook con la lógica de partida y temporizador.
-├── pages/        # Vistas principales (Juego y Top 10)
+├── pages/        # Vistas principales (Juego y Top 10).
 ├── services/     # Cliente HTTP con Axios para validar palabras.
 └── utils/        # Reglas de normalización/encadenamiento y almacenamiento local.
 ```
