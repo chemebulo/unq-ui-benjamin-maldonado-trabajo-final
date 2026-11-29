@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { getTopScores, clearTopScores } from '../utils/leaderboardStorage';
+import './RankingPage.css';
 
 export function RankingPage() {
 	const [scores, setScores] = useState(() => getTopScores());

@@ -3,6 +3,7 @@ import { GameStats } from '../components/GameStats';
 import { WordInput } from '../components/WordInput';
 import { WordChain } from '../components/WordChain';
 import { GameOverCard } from '../components/GameOverCard';
+import './GamePage.css';
 
 export function GamePage() {
 	const {

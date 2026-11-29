@@ -1,0 +1,89 @@
+.ranking-header {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	flex-wrap: wrap;
+	gap: 1rem;
+	margin-bottom: 1.25rem;
+}
+
+.ranking-header h2 {
+	font-size: 1.3rem;
+}
+
+.ranking-subtitle {
+	font-size: 0.85rem;
+	color: var(--muted);
+	margin-top: 0.25rem;
+}
+
+.table-wrapper {
+	width: 100%;
+	overflow-x: auto;
+	border: 1px solid var(--border);
+	border-radius: 12px;
+	background: var(--bg-inset);
+}
+
+.ranking-table {
+	width: 100%;
+	border-collapse: collapse;
+	min-width: 460px;
+}
+
+.ranking-table th {
+	padding: 0.85rem 1rem;
+	text-align: left;
+	font-size: 0.72rem;
+	font-weight: 700;
+	text-transform: uppercase;
+	letter-spacing: 0.08em;
+	color: var(--muted);
+	background: #161616;
+	border-bottom: 1px solid var(--border);
+}
+
+.ranking-table td {
+	padding: 0.85rem 1rem;
+	text-align: left;
+	font-size: 0.92rem;
+	border-bottom: 1px solid var(--border);
+}
+
+.ranking-table tbody tr:last-child td {
+	border-bottom: none;
+}
+
+.ranking-table tbody tr:hover {
+	background: rgba(255, 255, 255, 0.02);
+}
+
+.rank-badge {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 26px;
+	height: 26px;
+	border-radius: 7px;
+	font-family: 'Montserrat', sans-serif;
+	font-size: 0.8rem;
+	font-weight: 700;
+	background: var(--bg-elevated);
+	color: var(--text-secondary);
+}
+
+.rank-1 {
+	background: var(--green-glow);
+	color: var(--green);
+	border: 1px solid rgba(34, 197, 94, 0.35);
+}
+
+.score-cell {
+	font-family: 'Montserrat', sans-serif;
+	color: var(--green);
+}
+
+.date-cell {
+	color: var(--muted);
+	font-size: 0.85rem;
+}
