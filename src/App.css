@@ -89,7 +89,7 @@
 }
 
 .btn-primary {
-	padding: 0.8rem 1.5rem;
+	padding: 0.8rem 1rem;
 	font-family: 'Inter', sans-serif;
 	font-size: 0.95rem;
 	font-weight: 600;
@@ -112,10 +112,11 @@
 }
 
 .btn-secondary {
-	padding: 0.75rem 1.25rem;
+	padding: 0.8rem 1rem;
 	font-family: 'Inter', sans-serif;
-	font-size: 0.9rem;
+	font-size: 0.95rem;
 	font-weight: 600;
+	min-width: 430px;
 	border: 1px solid var(--border-light);
 	border-radius: 10px;
 	background: var(--bg-elevated);

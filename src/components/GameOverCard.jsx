@@ -84,7 +84,7 @@ export function GameOverCard({ score, wordsCount, onRestart }) {
 								className="btn-primary"
 								disabled={!playerName.trim()}
 							>
-								Guardar en Top 10
+								Guardar Puntaje
 							</button>
 						</form>
 					)}
