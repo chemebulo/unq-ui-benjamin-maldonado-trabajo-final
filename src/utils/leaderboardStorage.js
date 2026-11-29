@@ -40,3 +40,7 @@ export function saveGameScore(playerName, score, wordsCount) {
 
 	localStorage.setItem(STORAGE_KEY, JSON.stringify(updated));
 }
+
+export function clearTopScores() {
+	localStorage.removeItem(STORAGE_KEY);
+}
