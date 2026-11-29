@@ -26,24 +26,26 @@ export function GamePage() {
 				status={status}
 			/>
 
-			{status === 'finished' ? (
-				<GameOverCard
-					score={score}
-					wordsCount={words.length}
-					onRestart={resetGame}
-				/>
-			) : (
-				<WordInput
-					onSubmit={submitWord}
-					disabled={status === 'finished'}
-					requiredLetter={requiredLetter}
-					isValidating={isValidating}
-				/>
-			)}
+			<section className="arena-card">
+				{status === 'finished' ? (
+					<GameOverCard
+						score={score}
+						wordsCount={words.length}
+						onRestart={resetGame}
+					/>
+				) : (
+					<WordInput
+						onSubmit={submitWord}
+						disabled={status === 'finished'}
+						requiredLetter={requiredLetter}
+						isValidating={isValidating}
+					/>
+				)}
 
-			<section className="chain-section">
-				<h3>Cadena actual</h3>
-				<WordChain words={words} />
+				<div className="chain-section">
+					<h3>Cadena actual</h3>
+					<WordChain words={words} />
+				</div>
 			</section>
 		</main>
 	);
