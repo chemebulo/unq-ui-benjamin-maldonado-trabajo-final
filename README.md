@@ -1,6 +1,6 @@
 # Palabras Encadenadas
 
-Juego web desarrollado en **React** como Trabajo Final Integrador (TFI) de la materia **Construcción de Interfaces de Usuario** (2°C 2026 - UNQ).
+Juego web desarrollado en **React** como Trabajo Final Integrador (TFI) de la materia **Construcción de Interfaces de Usuario** (2026s2 - UNQ).
 
 El objetivo es formar la cadena más larga posible de palabras válidas en español antes de que se agote el tiempo de cada turno.
 
