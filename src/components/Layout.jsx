@@ -5,9 +5,7 @@ export function Layout() {
 		<div className="app-layout">
 			<header className="app-header">
 				<h1>
-					Palabras
-					<br />
-					Encadenadas
+					<span>Palabras</span> <span>Encadenadas</span>
 				</h1>
 				<nav className="app-nav">
 					<NavLink to="/" end>

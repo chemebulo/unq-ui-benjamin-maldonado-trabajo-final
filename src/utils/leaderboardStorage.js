@@ -27,7 +27,7 @@ export function saveGameScore(playerName, score, wordsCount) {
 	const cleanName = playerName.trim() || 'Anónimo';
 	const current = getTopScores();
 	const newEntry = {
-		id: crypto.randomUUID(),
+		id: `${Date.now()}-${Math.random().toString(36).slice(2, 9)}`,
 		playerName: cleanName,
 		score,
 		wordsCount,

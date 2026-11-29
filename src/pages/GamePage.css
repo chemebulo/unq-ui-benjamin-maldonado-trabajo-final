@@ -280,6 +280,22 @@
 		gap: 0.6rem;
 	}
 
+	.stats-grid .stat-card:nth-child(1) {
+		order: 3;
+	}
+
+	.stats-grid .stat-card:nth-child(2) {
+		order: 2;
+	}
+
+	.stats-grid .stat-card:nth-child(3) {
+		order: 1;
+	}
+
+	.stats-grid .stat-card:nth-child(4) {
+		order: 4;
+	}
+
 	.tiles-board {
 		min-height: 76px;
 		padding: 0.75rem 0.5rem;
