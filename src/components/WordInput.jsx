@@ -38,12 +38,12 @@ export function WordInput({ onSubmit, disabled, requiredLetter, isValidating }) 
 
 				{letters.length === 0 ? (
 					<div className="letter-tile tile-hint">
-						{requiredLetter || '?'}
+						<span>{requiredLetter || '?'}</span>
 					</div>
 				) : (
 					letters.map((char, index) => (
 						<div key={index} className="letter-tile tile-filled">
-							{char}
+							<span>{char}</span>
 						</div>
 					))
 				)}

@@ -89,15 +89,20 @@
 	flex: 0 1 58px;
 	aspect-ratio: 1 / 1;
 	min-width: 0;
+	container-type: inline-size;
 	display: flex;
 	align-items: center;
 	justify-content: center;
 	font-family: 'Montserrat', sans-serif;
 	font-weight: 800;
-	font-size: clamp(1rem, 3.8vw, 1.8rem);
 	border-radius: clamp(8px, 1.5vw, 12px);
 	user-select: none;
 	animation: tilePop 0.12s ease-out;
+}
+
+.letter-tile span {
+	font-size: clamp(0.65rem, 54cqw, 1.85rem);
+	line-height: 1;
 }
 
 .tile-filled {
@@ -267,6 +272,10 @@
 	.tiles-actions,
 	.save-score-form {
 		flex-direction: column;
+	}
+
+	.tiles-hint-text {
+		text-align: center;
 	}
 
 	.tiles-actions .btn-primary,
