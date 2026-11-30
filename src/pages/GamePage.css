@@ -27,7 +27,7 @@
 
 .stat-label {
 	display: block;
-	font-size: 0.72rem;
+	font-size: 0.7rem;
 	font-weight: 600;
 	text-transform: uppercase;
 	letter-spacing: 0.08em;
@@ -175,71 +175,52 @@
 .gameover-card {
 	background: var(--bg-inset);
 	border: 1px solid var(--border-light);
-	border-radius: 12px;
-	padding: 3rem 1.25rem;
-	text-align: center;
+	border-radius: 14px;
+	padding: 2.5rem 1.75rem;
 	margin-bottom: 1.5rem;
 }
 
 .gameover-card h2 {
-	font-size: 1.45rem;
-	margin-bottom: 1.5rem;
-	color: #c02323;
+	font-size: clamp(1.25rem, 5.5vw, 1.45rem);
+	font-weight: 800;
+	line-height: 1.25;
+	text-align: center;
+	color: #ef4444;
+	margin-bottom: 1.8rem;
 }
 
-.gameover-summary {
+.gameover-details {
+	max-width: 440px;
+	margin: 0 auto 1.8rem;
+	text-align: left;
 	display: flex;
-	justify-content: center;
-	flex-wrap: wrap;
 	flex-direction: column;
-	align-items: flex-start;
-	padding-left: 7.75rem;
-	gap: 0.75rem;
-	margin: 1rem 0 1.5rem;
+	gap: 0.5rem;
 	font-size: 1rem;
 	color: var(--text-secondary);
 }
 
-.gameover-summary strong {
+.gameover-details strong {
 	color: var(--text);
-	font-family: 'Montserrat', sans-serif;
-}
-
-.save-score-box {
-	margin-bottom: 1.5rem;
-}
-
-.save-score-box p {
-	margin-bottom: 0.85rem;
-	color: var(--text-secondary);
-}
-
-.save-score-box strong {
-	color: var(--text);
-}
-
-.gameover-actions {
-	display: flex;
-	justify-content: center;
-	gap: 0.75rem;
-	flex-wrap: wrap;
+	font-weight: 700;
 }
 
 .save-score-form {
 	display: flex;
-	gap: 1.25rem;
-	max-width: 430px;
-	margin: 0 auto;
+	gap: 0.75rem;
+	max-width: 440px;
+	margin: 0 auto 1rem;
 }
 
 .word-input {
 	flex: 1;
-	padding: 0.8rem 1rem;
+	min-width: 0;
+	padding: 0.75rem 1rem;
 	font-family: 'Inter', sans-serif;
 	font-size: 0.95rem;
-	border-radius: 10px;
-	border: 1px solid var(--border-light);
-	background: var(--bg-inset);
+	border-radius: 8px;
+	border: 1px solid var(--border);
+	background: #111111;
 	color: var(--text);
 }
 
@@ -249,10 +230,68 @@
 	box-shadow: 0 0 0 3px var(--green-glow);
 }
 
+.btn-save-score {
+	padding: 0.75rem 1.25rem;
+	font-family: 'Inter', sans-serif;
+	font-size: 0.9rem;
+	font-weight: 600;
+	border: none;
+	border-radius: 8px;
+	background: linear-gradient(180deg, #ffffff 0%, #e4e4e7 100%);
+	color: #111111;
+	cursor: pointer;
+	white-space: nowrap;
+	transition: transform 0.1s ease, box-shadow 0.15s ease;
+}
+
+.btn-save-score:hover {
+	transform: translateY(-1px);
+	box-shadow: 0 4px 12px rgba(255, 255, 255, 0.08);
+}
+
+.btn-save-score:active {
+	transform: translateY(0);
+}
+
 .saved-confirmation {
+	max-width: 440px;
+	margin: 0 auto 1.25rem;
+	text-align: center;
 	color: var(--green);
+	font-size: 0.95rem;
 	font-weight: 500;
-	margin-bottom: 1.25rem;
+	overflow-wrap: anywhere;
+}
+
+.saved-confirmation strong {
+	font-weight: 700;
+}
+
+.btn-restart-game {
+	display: block;
+	width: 100%;
+	max-width: 440px;
+	margin: 0.5rem auto 0;
+	padding: 0.85rem;
+	font-family: 'Inter', sans-serif;
+	font-size: 0.95rem;
+	font-weight: 600;
+	color: #ffffff;
+	background: linear-gradient(180deg, #242424 0%, #1a1a1a 100%);
+	border: 1px solid var(--border);
+	border-radius: 8px;
+	cursor: pointer;
+	transition: background-color 0.12s, border-color 0.12s, transform 0.1s;
+}
+
+.btn-restart-game:hover {
+	background: linear-gradient(180deg, #2c2c2c 0%, #1e1e1e 100%);
+	border-color: var(--border-light);
+	transform: translateY(-1px);
+}
+
+.btn-restart-game:active {
+	transform: translateY(0);
 }
 
 @keyframes tilePop {
@@ -279,7 +318,7 @@
 		grid-template-columns: repeat(2, 1fr);
 		gap: 0.6rem;
 	}
-
+	
 	.stats-grid .stat-card:nth-child(1) {
 		order: 3;
 	}
@@ -294,6 +333,14 @@
 
 	.stats-grid .stat-card:nth-child(4) {
 		order: 4;
+	}
+
+	.gameover-card h2 span {
+		display: block;
+	}
+
+	.gameover-details {
+		text-align: center;
 	}
 
 	.tiles-board {

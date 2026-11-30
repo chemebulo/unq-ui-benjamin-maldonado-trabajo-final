@@ -1,38 +1,35 @@
 import { useState } from 'react';
+import { saveGameScore, getSessionPlayer, setSessionPlayer } from '../utils/leaderboardStorage';
 import { toast } from 'react-toastify';
-import {
-	getSessionPlayer,
-	setSessionPlayer,
-	saveGameScore,
-} from '../utils/leaderboardStorage';
 
 export function GameOverCard({ score, wordsCount, onRestart }) {
-	const sessionPlayer = getSessionPlayer();
-	const [isEditingName, setIsEditingName] = useState(!sessionPlayer);
-	const [playerName, setPlayerName] = useState(sessionPlayer);
-	const [savedPlayer, setSavedPlayer] = useState('');
+	const [playerName, setPlayerName] = useState(() => getSessionPlayer());
+	const [isSaved, setIsSaved] = useState(false);
 
-	const handleConfirmSave = (nameToSave) => {
-		const cleanName = nameToSave.trim();
-		if (!cleanName) return;
-
-		setSessionPlayer(cleanName);
-		saveGameScore(cleanName, score, wordsCount);
-		setSavedPlayer(cleanName);
-		toast.success(`Puntaje guardado para ${cleanName}`);
-	};
-
-	const handleSubmitForm = (e) => {
+	const handleSave = (e) => {
 		e.preventDefault();
-		handleConfirmSave(playerName);
-	};
+		if (isSaved) return;
 
-	const isPrimaryRestart = savedPlayer || score === 0;
+		const name = playerName.trim();
+		if (!name) {
+			toast.error('Ingresá tu nombre para registrar el puntaje.');
+			return;
+		}
+
+		saveGameScore(name, score, wordsCount);
+		setSessionPlayer(name);
+		setIsSaved(true);
+		toast.success('¡Puntaje guardado exitosamente!');
+	};
 
 	return (
 		<div className="gameover-card">
-			<h2>¡Tiempo agotado! Partida finalizada</h2>
-			<div className="gameover-summary">
+			<h2>
+				<span>¡Tiempo agotado!</span>{' '}
+				<span>Partida finalizada</span>
+			</h2>
+
+			<div className="gameover-details">
 				<p>
 					Palabras encadenadas: <strong>{wordsCount}</strong>
 				</p>
@@ -41,65 +38,30 @@ export function GameOverCard({ score, wordsCount, onRestart }) {
 				</p>
 			</div>
 
-			{score > 0 && !savedPlayer && (
-				<div className="save-score-box">
-					{!isEditingName && sessionPlayer ? (
-						<>
-							<p>
-								¿Sos <strong>{sessionPlayer}</strong>?
-							</p>
-							<div className="gameover-actions">
-								<button
-									type="button"
-									className="btn-primary"
-									onClick={() => handleConfirmSave(sessionPlayer)}
-								>
-									Sí, guardar puntaje
-								</button>
-								<button
-									type="button"
-									className="btn-secondary"
-									onClick={() => {
-										setPlayerName('');
-										setIsEditingName(true);
-									}}
-								>
-									No, soy otra persona
-								</button>
-							</div>
-						</>
-					) : (
-						<form className="save-score-form" onSubmit={handleSubmitForm}>
-							<input
-								type="text"
-								className="word-input"
-								placeholder="Ingresá tu nombre..."
-								value={playerName}
-								onChange={(e) => setPlayerName(e.target.value)}
-								maxLength={25}
-								autoFocus
-							/>
-							<button
-								type="submit"
-								className="btn-primary"
-								disabled={!playerName.trim()}
-							>
-								Guardar Puntaje
-							</button>
-						</form>
-					)}
-				</div>
-			)}
-
-			{savedPlayer && (
+			{!isSaved ? (
+				<form className="save-score-form" onSubmit={handleSave}>
+					<input
+						type="text"
+						className="word-input"
+						placeholder="Tu nombre..."
+						value={playerName}
+						onChange={(e) => setPlayerName(e.target.value)}
+						maxLength={20}
+						required
+					/>
+					<button type="submit" className="btn-save-score">
+						Guardar Puntaje
+					</button>
+				</form>
+			) : (
 				<p className="saved-confirmation">
-					Puntaje registrado para <strong>{savedPlayer}</strong>.
+					¡Puntaje registrado para <strong>{playerName}</strong>!
 				</p>
 			)}
 
 			<button
 				type="button"
-				className={isPrimaryRestart ? 'btn-primary' : 'btn-secondary'}
+				className="btn-restart-game"
 				onClick={onRestart}
 			>
 				Jugar de nuevo

@@ -7,6 +7,12 @@
 	margin-bottom: 1.25rem;
 }
 
+.ranking-header .btn-secondary {
+	width: auto;
+	max-width: 100%;
+	flex-shrink: 0;
+}
+
 .ranking-header h2 {
 	font-size: 1.3rem;
 	text-transform: uppercase;
@@ -99,4 +105,16 @@
 .date-cell {
 	color: var(--muted);
 	font-size: 0.85rem;
+}
+
+@media (max-width: 600px) {
+	.ranking-header {
+		flex-direction: column;
+		align-items: stretch;
+	}
+
+	.ranking-header .btn-secondary {
+		width: 100%;
+		text-align: center;
+	}
 }
