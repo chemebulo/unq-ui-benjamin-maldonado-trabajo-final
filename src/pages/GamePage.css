@@ -59,9 +59,9 @@
 .tiles-board {
 	position: relative;
 	display: flex;
+	flex-wrap: wrap;
 	justify-content: center;
 	align-items: center;
-	gap: clamp(0.3rem, 1.2vw, 0.55rem);
 	width: 100%;
 	gap: 0.35rem;
 	min-height: 92px;
@@ -88,7 +88,7 @@
 }
 
 .letter-tile {
-	flex: 0 1 58px;
+	flex: 0 1 54px;
 	aspect-ratio: 1 / 1;
 	min-width: 0;
 	container-type: inline-size;
@@ -316,7 +316,6 @@
 
 @media (max-width: 768px) {
 	.tiles-board {
-		flex-wrap: wrap;
 		gap: 0.25rem;
 		min-height: 76px;
 		padding: 1rem 0.5rem;

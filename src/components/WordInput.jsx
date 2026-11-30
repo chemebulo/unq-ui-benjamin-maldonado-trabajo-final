@@ -28,11 +28,16 @@ export function WordInput({ onSubmit, disabled, requiredLetter, isValidating }) 
 					type="text"
 					className="hidden-word-input"
 					value={inputValue}
-					onChange={(e) => setInputValue(e.target.value)}
+					onChange={(e) =>
+						setInputValue(e.target.value.slice(0, MAX_WORD_LENGTH))
+					}
 					maxLength={MAX_WORD_LENGTH}
 					disabled={disabled || isValidating}
 					autoFocus
 					autoComplete="off"
+					autoCorrect="off"
+					autoCapitalize="off"
+					spellCheck={false}
 					aria-label="Ingresar palabra"
 				/>
 
