@@ -63,8 +63,9 @@
 	align-items: center;
 	gap: clamp(0.3rem, 1.2vw, 0.55rem);
 	width: 100%;
+	gap: 0.35rem;
 	min-height: 92px;
-	padding: 1rem;
+	padding: 1.25rem 0.5rem;
 	background: var(--bg-inset);
 	border: 1px solid var(--border);
 	border-radius: 12px;
@@ -313,12 +314,26 @@
 	}
 }
 
+@media (max-width: 768px) {
+	.tiles-board {
+		flex-wrap: wrap;
+		gap: 0.25rem;
+		min-height: 76px;
+		padding: 1rem 0.5rem;
+	}
+
+	.letter-tile {
+		flex: 0 1 46px;
+		min-width: calc((100% - 10 * 0.25rem) / 11);
+	}
+}
+
 @media (max-width: 600px) {
 	.stats-grid {
 		grid-template-columns: repeat(2, 1fr);
 		gap: 0.6rem;
 	}
-	
+
 	.stats-grid .stat-card:nth-child(1) {
 		order: 3;
 	}
@@ -335,17 +350,12 @@
 		order: 4;
 	}
 
+	.gameover-card {
+		padding: 1.75rem 1.15rem;
+	}
+
 	.gameover-card h2 span {
 		display: block;
-	}
-
-	.gameover-details {
-		text-align: center;
-	}
-
-	.tiles-board {
-		min-height: 76px;
-		padding: 0.75rem 0.5rem;
 	}
 
 	.tiles-actions,
