@@ -16,6 +16,7 @@ export function WordInput({ onSubmit, disabled, requiredLetter, isValidating }) 
 	};
 
 	const letters = inputValue.toUpperCase().split('');
+	const isInteractive = !disabled && !isValidating;
 
 	return (
 		<form className="word-tiles-form" onSubmit={handleSubmit}>
@@ -29,10 +30,14 @@ export function WordInput({ onSubmit, disabled, requiredLetter, isValidating }) 
 					className="hidden-word-input"
 					value={inputValue}
 					onChange={(e) =>
-						setInputValue(e.target.value.slice(0, MAX_WORD_LENGTH))
+						setInputValue(
+							e.target.value
+								.replace(/\s+/g, '')
+								.slice(0, MAX_WORD_LENGTH)
+						)
 					}
 					maxLength={MAX_WORD_LENGTH}
-					disabled={disabled || isValidating}
+					disabled={!isInteractive}
 					autoFocus
 					autoComplete="off"
 					autoCorrect="off"
@@ -52,18 +57,31 @@ export function WordInput({ onSubmit, disabled, requiredLetter, isValidating }) 
 						</div>
 					))
 				)}
+
+				{isInteractive && letters.length < MAX_WORD_LENGTH && (
+					<span className="board-caret" aria-hidden="true" />
+				)}
 			</div>
 
 			<div className="tiles-actions">
-				<span className="tiles-hint-text">
-					{requiredLetter
-						? `Empezá con "${requiredLetter}" · Enter para enviar`
-						: 'Escribí cualquier palabra · Enter para comenzar'}
-				</span>
+				<div className="tiles-hint-group">
+					<span className="tiles-hint-text">
+						{requiredLetter
+							? `Empezá con "${requiredLetter}" · Enter para enviar`
+							: 'Escribí cualquier palabra · 1 punto por letra'}
+					</span>
+					{letters.length > 0 && (
+						<span className="live-points-badge">
+							+{letters.length}{' '}
+							{letters.length === 1 ? 'pt' : 'pts'}
+						</span>
+					)}
+				</div>
+
 				<button
 					type="submit"
 					className="btn-primary"
-					disabled={disabled || isValidating || !inputValue.trim()}
+					disabled={!isInteractive || !inputValue.trim()}
 				>
 					{isValidating ? 'Validando...' : 'Enviar'}
 				</button>
